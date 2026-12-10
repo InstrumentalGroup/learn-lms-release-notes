@@ -1,0 +1,64 @@
+diff --git a/macros/_lms_quiz_macro.html b/macros/_lms_quiz_macro.html
+index 46d667c..b36e843 100644
+--- a/macros/_lms_quiz_macro.html
++++ b/macros/_lms_quiz_macro.html
+@@ -365,10 +365,8 @@
+      *   - only ANSWERED questions appear as keys (FormData omits an untouched
+      *     radio group), so an unanswered question simply scores nothing;
+      *   - 'open' -> correct as long as the joined value is non-empty;
+-     *   - 'many' -> correct when the number of selected ids that ARE correct
+-     *     equals the number of correct ids. Extra WRONG selections are not
+-     *     penalised, so selecting everything passes. Reproduced on purpose: that
+-     *     is the live behaviour;
++     *   - 'many' -> exact match: every correct id selected and nothing else.
++     *     Selecting everything does NOT pass;
+      *   - otherwise -> sorted-join equality. Selected values are strings and
+      *     answer ids are numbers, but sort() and join() both stringify, so the
+      *     comparison holds either way;
+@@ -420,11 +418,9 @@
+           });
+ 
+           if (examQuestion.correct_answers == 'many') {
+-            var correct = [];
+-            answers[key].forEach(function (singleAnswer) {
+-              if (correctAnswerIds.indexOf(Number(singleAnswer)) !== -1) correct.push(singleAnswer);
+-            });
+-            if (correct.length == correctAnswerIds.length) correctCount++;
++            // Exact match (the answer review's rule); map() copies, so the
++            // answers the result card renders are not reordered.
++            if (answers[key].map(String).sort().join(',') === correctAnswerIds.map(String).sort().join(',')) correctCount++;
+           } else {
+             // .slice() so the answers the result card renders are not reordered;
+             // the backend sorts in place, and the comparison is the same either way.
+diff --git a/macros/_lms_quiz_macro_v2.html b/macros/_lms_quiz_macro_v2.html
+index c78b641..b25f6ab 100644
+--- a/macros/_lms_quiz_macro_v2.html
++++ b/macros/_lms_quiz_macro_v2.html
+@@ -407,10 +407,8 @@
+      *   - only ANSWERED questions appear as keys (FormData omits an untouched
+      *     radio group), so an unanswered question simply scores nothing;
+      *   - 'open' -> correct as long as the joined value is non-empty;
+-     *   - 'many' -> correct when the number of selected ids that ARE correct
+-     *     equals the number of correct ids. Extra WRONG selections are not
+-     *     penalised, so selecting everything passes. Reproduced on purpose: that
+-     *     is the live behaviour;
++     *   - 'many' -> exact match: every correct id selected and nothing else.
++     *     Selecting everything does NOT pass;
+      *   - otherwise -> sorted-join equality. Selected values are strings and
+      *     answer ids are numbers, but sort() and join() both stringify, so the
+      *     comparison holds either way;
+@@ -462,11 +460,9 @@
+           });
+ 
+           if (examQuestion.correct_answers == 'many') {
+-            var correct = [];
+-            answers[key].forEach(function (singleAnswer) {
+-              if (correctAnswerIds.indexOf(Number(singleAnswer)) !== -1) correct.push(singleAnswer);
+-            });
+-            if (correct.length == correctAnswerIds.length) correctCount++;
++            // Exact match (the answer review's rule); map() copies, so the
++            // answers the result card renders are not reordered.
++            if (answers[key].map(String).sort().join(',') === correctAnswerIds.map(String).sort().join(',')) correctCount++;
+           } else {
+             // .slice() so the answers the result card renders are not reordered;
+             // the backend sorts in place, and the comparison is the same either way.
