@@ -1,0 +1,19 @@
+diff --git a/certificate.html b/certificate.html
+index 6badad2..f67cd4e 100644
+--- a/certificate.html
++++ b/certificate.html
+@@ -2,10 +2,11 @@
+ templateType: page
+ isAvailableForNewContent: true
+ label: Certificate Page
+-
+-HubSpot CMS page for custom certificate templates only (certificate template layoutUrl).
+-Default certificates use certificate.ejs via /api/lms/show-certificate — not this file.
+ -->
++{# HubSpot CMS page for custom certificate templates only (certificate template layoutUrl).
++   Default certificates use certificate.ejs via /api/lms/show-certificate — not this file.
++   Keep notes out of the annotation block above: HubSpot parses it as YAML and rejects
++   the whole template if it contains anything other than key: value lines. #}
+ {% extends './layouts/base.html' %}
+ 
+ {% block custom_meta %}
